@@ -1,6 +1,18 @@
+import { tool } from "@langchain/core/tools";
 import { createAgent, initChatModel } from "langchain";
+import * as z from "zod";
 
 // Tools
+const search = tool(
+  ({ query }) => `Search for ${query}`,
+  {
+    name: 'search_info',
+    description: 'Search for information',
+    schema: z.object({
+      query: z.string().describe("Search query")
+    })
+  }
+)
 
 const modelConfig = await initChatModel("gemini-3.5-flash-lite", {
   modelProvider: 'google',
@@ -9,5 +21,14 @@ const modelConfig = await initChatModel("gemini-3.5-flash-lite", {
 
 const model = createAgent({
   model: modelConfig,
-  tools: []
+  tools: [search]
 })
+
+console.log(await model.invoke({
+  messages: [
+    {
+      role:'human',
+      content: 'Hi'
+    }
+  ]
+}))
