@@ -25,7 +25,7 @@ const model = createAgent({
 const result = await model.invoke({
     messages: [
         {
-            role: 'human',v
+            role: 'human',
             content: 'Hi'
         }
     ]
